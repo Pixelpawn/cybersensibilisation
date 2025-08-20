@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion - SecureAwake{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'Roboto Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin-top: 120px;
+        }
+        .login-section {
+            background: linear-gradient(135deg, #1a3c6c, #0a1a3a);
+            padding: 60px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 183, 235, 0.6);
+            text-align: center;
+        }
+        .login-section h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ff88;
+            text-shadow: 0 0 12px #00b7eb;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            margin-left: auto;
+            margin-right: auto;
+            transform: translateX(20px); /* Décalage léger vers la droite */
+            width: fit-content; /* Assure que la largeur s'adapte au contenu */
+        }
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        .form-control {
+            background-color: #2a2a2a;
+            border: 2px solid #00b7eb;
+            color: #e0e0e0;
+            font-size: 1.4rem;
+            padding: 20px;
+            height: auto;
+            width: 100%;
+        }
+        .form-control:focus {
+            border-color: #00ff88;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
+        }
+        .form-label {
+            font-size: 1.4rem;
+            color: #00ff88;
+            display: block;
+            text-align: left;
+        }
+        .btn-cta {
+            background: linear-gradient(45deg, #00b7eb, #8a2be2);
+            border: none;
+            width: 100%;
+            padding: 20px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 183, 235, 0.6);
+        }
+        .btn-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 183, 235, 0.9);
+        }
+        .alert-info, .alert-danger {
+            background-color: #1c1c1c;
+            border-color: #00b7eb;
+            color: #e0e0e0;
+            font-size: 1.2rem;
+            padding: 20px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+    </style>
+{% endblock %}
+{% block body %}
+    <div class="container">
+        <div class="login-section">
+            <h1>Connexion à SecureAwake</h1>
+            {% if error %}
+                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+            {% if form_data.email is defined %}
+                <div class="alert alert-info">
+                    <p><strong>Email soumis :</strong> {{ form_data.email }}</p>
+                    <p><strong>Mot de passe soumis :</strong> [Masqué pour sécurité]</p>
+                </div>
+            {% endif %}
+            {{ form_start(form, {'action': path('app_login'), 'method': 'POST'}) }}
+                {{ form_row(form.email, {'attr': {'class': 'form-control'}}) }}
+                {{ form_row(form.password, {'attr': {'class': 'form-control'}}) }}
+                {{ form_row(form.submit, {'attr': {'class': 'btn btn-cta'}}) }}
+                {{ form_row(form._csrf_token) }}
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SecureAwake - Sensibilisation à la Cybersécurité{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'Roboto Mono', monospace;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #1a3c6c, #0a1a3a);
+            color: #00ff88;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/circuit-board.png');
+            opacity: 0.2;
+            z-index: 0;
+        }
+        .hero-section h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            text-shadow: 0 0 10px #00b7eb, 0 0 20px #00b7eb;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+        }
+        .btn-cta {
+            background: linear-gradient(45deg, #00b7eb, #8a2be2);
+            border: none;
+            font-size: 1.2em;
+            padding: 12px 40px;
+            border-radius: 25px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 183, 235, 0.5);
+        }
+        .btn-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 183, 235, 0.8);
+        }
+        .feature-section {
+            background-color: #1c1c1c;
+            padding: 50px 0;
+        }
+        .feature-card {
+            background-color: #2a2a2a;
+            border: 1px solid #00b7eb;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+        .feature-card i {
+            font-size: 2rem;
+            color: #00ff88;
+            margin-bottom: 10px;
+        }
+        .feature-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00b7eb;
+        }
+        .cta-section {
+            background-color: #0a0a0a;
+            padding: 50px 0;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ff88;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="hero-section">
+        <div class="container position-relative">
+            <h1>Bienvenue sur SecureAwake</h1>
+            <p class="lead">Protégez-vous contre les cybermenaces avec notre plateforme de sensibilisation.</p>
+            <a href="{{ path('app_login') }}" class="btn btn-cta">Commencer maintenant</a>
+        </div>
+    </div>
+
+    <div class="feature-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Pourquoi SecureAwake ?</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Apprenez les bases</h3>
+                        <p>Maîtrisez les menaces comme le phishing et les ransomwares grâce à nos modules éducatifs interactifs.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>Testez vos connaissances</h3>
+                        <p>Participez à des quizzes dynamiques pour renforcer votre vigilance face aux cyberattaques.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-bell"></i>
+                        <h3>Restez informé</h3>
+                        <p>Recevez des alertes en temps réel pour rester à jour sur les menaces numériques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <div class="container">
+            <h2>Prêt à sécuriser votre avenir numérique ?</h2>
+            <p>Connectez-vous pour accéder à nos ressources exclusives et devenez un expert en cybersécurité.</p>
+            <a href="{{ path('app_login') }}" class="btn btn-cta">Se connecter</a>
+        </div>
+    </div>
+{% endblock %}
